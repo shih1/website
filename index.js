@@ -2,7 +2,7 @@ const express = require("express");
 const path = require("path");
 
 const app = express();
-const PORT = process.env.PORT || 8000;
+const PORT = process.env.PORT || 8080;
 
 // Serve static files from the root directory
 app.use(express.static(path.join(__dirname)));
@@ -12,24 +12,14 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
-// // Start the server
-// app.listen(PORT, () => {
-//   console.log(`Server is running at http://localhost:${PORT}`);
-// });
-
 // This is your test secret API key.
-// const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
-
 require("dotenv").config(); // Load environment variables from .env file
-
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY); // Use environment variable for your secret key
 
-// const express = require("express");
-// const app = express();
 app.use(express.static("public"));
 
 console.log("hello");
-const YOUR_DOMAIN = "http://localhost:8000";
+const YOUR_DOMAIN = `http://localhost:${PORT}`; // Dynamically set domain with the variable port
 
 app.post("/create-checkout-session", async (req, res) => {
   const session = await stripe.checkout.sessions.create({
@@ -58,4 +48,4 @@ app.get("/session-status", async (req, res) => {
   });
 });
 
-app.listen(8000, () => console.log("Running on port 8000"));
+app.listen(PORT, () => console.log(`Running on port ${PORT}`));
