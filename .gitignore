@@ -1,0 +1,10 @@
+# Ignore node_modules directory
+node_modules/
+
+# You can also add other common files/folders to ignore if needed
+# For example:
+
+.env          
+
+.DS_Store     
+# *.log          # To ignore log files
