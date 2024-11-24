@@ -7,13 +7,6 @@ const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY); // Use environm
 
 const app = express();
 const PORT = process.env.PORT || 8080;
-// const YOUR_DOMAIN = process.env.DOMAIN || `http://localhost:${PORT}`; // Set dynamically based on environment
-
-// const YOUR_DOMAIN = "https://pixel-dsp.com";
-
-console.log(`hello world`);
-// console.log(`Running on ${YOUR_DOMAIN}`);
-console.log("Environment Variables:", process.env);
 
 // Serve static files from the root directory
 app.use(express.static(path.join(__dirname)));
