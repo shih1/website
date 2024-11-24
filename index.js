@@ -1,10 +1,17 @@
 const express = require("express");
 const path = require("path");
 
+// This is your test secret API key.
+require("dotenv").config(); // Load environment variables from .env file
+const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY); // Use environment variable for your secret key
+
 const app = express();
 const PORT = process.env.PORT || 8080;
 const YOUR_DOMAIN = process.env.DOMAIN || `http://localhost:${PORT}`; // Set dynamically based on environment
+
+console.log(`hello world`);
 console.log(`Running on ${YOUR_DOMAIN}`);
+console.log("Environment Variables:", process.env);
 
 // Serve static files from the root directory
 app.use(express.static(path.join(__dirname)));
@@ -13,10 +20,6 @@ app.use(express.static(path.join(__dirname)));
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
-
-// This is your test secret API key.
-require("dotenv").config(); // Load environment variables from .env file
-const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY); // Use environment variable for your secret key
 
 app.use(express.static("public"));
 
