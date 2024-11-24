@@ -7,10 +7,12 @@ const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY); // Use environm
 
 const app = express();
 const PORT = process.env.PORT || 8080;
-const YOUR_DOMAIN = process.env.DOMAIN || `http://localhost:${PORT}`; // Set dynamically based on environment
+// const YOUR_DOMAIN = process.env.DOMAIN || `http://localhost:${PORT}`; // Set dynamically based on environment
+
+// const YOUR_DOMAIN = "https://pixel-dsp.com";
 
 console.log(`hello world`);
-console.log(`Running on ${YOUR_DOMAIN}`);
+// console.log(`Running on ${YOUR_DOMAIN}`);
 console.log("Environment Variables:", process.env);
 
 // Serve static files from the root directory
@@ -32,7 +34,7 @@ app.post("/create-checkout-session", async (req, res) => {
       },
     ],
     mode: "payment",
-    return_url: `${YOUR_DOMAIN}/return.html?session_id={CHECKOUT_SESSION_ID}`,
+    return_url: `https://pixel-dsp.com/return.html?session_id={CHECKOUT_SESSION_ID}`,
     automatic_tax: { enabled: true },
   });
 
