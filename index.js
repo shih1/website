@@ -3,6 +3,8 @@ const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 8080;
+const YOUR_DOMAIN = process.env.DOMAIN || `http://localhost:${PORT}`; // Set dynamically based on environment
+console.log(`Running on ${YOUR_DOMAIN}`);
 
 // Serve static files from the root directory
 app.use(express.static(path.join(__dirname)));
@@ -17,9 +19,6 @@ require("dotenv").config(); // Load environment variables from .env file
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY); // Use environment variable for your secret key
 
 app.use(express.static("public"));
-
-console.log("hello");
-const YOUR_DOMAIN = `http://localhost:${PORT}`; // Dynamically set domain with the variable port
 
 app.post("/create-checkout-session", async (req, res) => {
   const session = await stripe.checkout.sessions.create({
