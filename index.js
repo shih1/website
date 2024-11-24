@@ -21,28 +21,31 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
-// app.use(express.static("public"));
-
 app.post("/create-checkout-session", async (req, res) => {
-  try {
-    const session = await stripe.checkout.sessions.create({
-      ui_mode: "embedded",
-      line_items: [
-        {
-          price: "price_1QOGsrJ5d4Jgirvk8QT2ViVN", // Ensure this price ID is correct
-          quantity: 1,
-        },
-      ],
-      mode: "payment",
-      return_url: `${YOUR_DOMAIN}/return.html?session_id={CHECKOUT_SESSION_ID}`,
-      automatic_tax: { enabled: true },
-    });
+  const session = await stripe.checkout.sessions.create({
+    ui_mode: "embedded",
+    line_items: [
+      {
+        // Provide the exact Price ID (for example, pr_1234) of the product you want to sell
+        price: "price_1QOGsrJ5d4Jgirvk8QT2ViVN",
+        quantity: 1,
+      },
+    ],
+    mode: "payment",
+    return_url: `${YOUR_DOMAIN}/return.html?session_id={CHECKOUT_SESSION_ID}`,
+    automatic_tax: { enabled: true },
+  });
 
-    res.send({ clientSecret: session.client_secret });
-  } catch (error) {
-    console.error("Error creating checkout session:", error);
-    res.status(500).send({ error: "Failed to create checkout session" });
-  }
+  res.send({ clientSecret: session.client_secret });
+});
+
+app.get("/session-status", async (req, res) => {
+  const session = await stripe.checkout.sessions.retrieve(req.query.session_id);
+
+  res.send({
+    status: session.status,
+    customer_email: session.customer_details.email,
+  });
 });
 
 app.listen(PORT, () => console.log(`Running on port ${PORT}`));
