@@ -747,3 +747,33 @@ strong {
 
 
 
+
+/* buy button */
+.button-container {
+  display: flex;
+  justify-content: flex-end; /* Aligns the button to the far right */
+}
+
+.buy-button {
+  padding: 12px 24px;
+  background-color: #85d8ff;
+  color: black;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.buy-button:hover {
+  background-color: #85d8ff;
+}
+
+
+.buy-button-container {
+  display: flex;
+  justify-content: center; /* Centers the button horizontally */
+  align-items: center; /* Centers the button vertically */
+  height: 100vh; /* Ensures the container takes up full viewport height */
+}

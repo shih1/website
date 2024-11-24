@@ -23,7 +23,7 @@ app.post("/create-checkout-session", async (req, res) => {
     line_items: [
       {
         // Provide the exact Price ID (for example, pr_1234) of the product you want to sell
-        price: "price_1QOGsrJ5d4Jgirvk8QT2ViVN",
+        price: "prod_RHAa3m16hftMQN",
         quantity: 1,
       },
     ],
