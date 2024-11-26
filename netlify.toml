@@ -1,7 +1,3 @@
 [build]
-  command = "npm run build"   # Build your app (production build)
-  publish = "build"            # Directory where the build is located
-
-[dev]
-  command = "npm start"        # Run `npm start` for local development
-  port = 3000                  # Port for local development (adjust if needed)
+  command = "node index.js"
+  publish = "/"  # Root directory
