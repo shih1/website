@@ -22,33 +22,36 @@ app.get("/", (req, res) => {
 // Use body parser to parse JSON payloads
 app.use(bodyParser.raw({ type: "application/json" }));
 
-// Endpoint to handle webhooks
 app.post("/webhook", (req, res) => {
+  console.log("Webhook received:", req.body);
   res.status(200).send("Webhook received");
-
-  const sig = req.headers["stripe-signature"];
-  const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
-
-  let event;
-
-  try {
-    // Verify the webhook signature to ensure it's from Stripe
-    event = stripe.webhooks.constructEvent(req.body, sig, endpointSecret);
-  } catch (err) {
-    return res.status(400).send(`Webhook error: ${err.message}`);
-  }
-
-  // Check if the event is payment_intent.succeeded or checkout.session.completed
-  if (
-    event.type === "payment_intent.succeeded" ||
-    event.type === "checkout.session.completed"
-  ) {
-    const paymentIntent = event.data.object;
-
-    // Send a confirmation email after payment success
-    sendEmail(session);
-  }
 });
+// // Endpoint to handle webhooks
+// app.post("/webhook", (req, res) => {
+//   const sig = req.headers["stripe-signature"];
+//   const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
+
+//   let event;
+
+//   try {
+//     // Verify the webhook signature to ensure it's from Stripe
+//     event = stripe.webhooks.constructEvent(req.body, sig, endpointSecret);
+//   } catch (err) {
+//     return res.status(400).send(`Webhook error: ${err.message}`);
+//   }
+
+//   // Check if the event is payment_intent.succeeded or checkout.session.completed
+//   if (
+//     event.type === "payment_intent.succeeded" ||
+//     event.type === "checkout.session.completed"
+//   ) {
+//     const paymentIntent = event.data.object;
+
+//     // Send a confirmation email after payment success
+//     sendEmail(session);
+//   }
+//   res.status(200).send("Webhook received");
+// });
 
 const nodemailer = require("nodemailer");
 
