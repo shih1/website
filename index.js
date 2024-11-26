@@ -24,6 +24,8 @@ app.use(bodyParser.raw({ type: "application/json" }));
 
 // Endpoint to handle webhooks
 app.post("/webhook", (req, res) => {
+  res.status(200).send("Webhook received");
+
   const sig = req.headers["stripe-signature"];
   const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
@@ -46,8 +48,6 @@ app.post("/webhook", (req, res) => {
     // Send a confirmation email after payment success
     sendEmail(session);
   }
-
-  res.status(200).send("Webhook received");
 });
 
 const nodemailer = require("nodemailer");
