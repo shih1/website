@@ -12,6 +12,8 @@ const transporter = nodemailer.createTransport({
 
 // Function to send email
 const sendEmail = (session) => {
+  console.log("creating options Email:");
+
   // Set up the email content
   const mailOptions = {
     from: "pixel.dsp.audio@gmail.com", // Sender's email
@@ -21,6 +23,8 @@ const sendEmail = (session) => {
       session.id
     }. You paid a total of ${session.amount_total / 100} USD.`, // Email body
   };
+
+  console.log("Sending Email using transpoter :");
 
   // Send the email
   transporter.sendMail(mailOptions, (error, info) => {
@@ -45,7 +49,10 @@ exports.handler = async (event, context) => {
     // Parse the raw JSON body
     const body = JSON.parse(event.body);
 
-    console.log("Webhook received:", body);
+    // console.log("Webhook received:", body);
+    console.log("Webhook received:");
+
+    sendEmail(session);
 
     // Check if the event is payment_intent.succeeded or checkout.session.completed
     if (
