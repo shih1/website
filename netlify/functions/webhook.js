@@ -49,12 +49,13 @@ exports.handler = async (event, context) => {
       body.type === "checkout.session.completed"
     ) {
       // const session = body.data.object;
+      console.log("trying to send email");
 
       // Send a confirmation email after payment success
       sendEmail(session);
     }
 
-    console.log("Webhook received and email sent if payment successful", error);
+    console.log("Webhook received and email sent if payment successful");
 
     return {
       statusCode: 200,
