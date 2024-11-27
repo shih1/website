@@ -1,6 +1,8 @@
 const express = require("express");
 const bodyParser = require("body-parser"); // Import body-parser
 
+const awsServerlessExpress = require("aws-serverless-express");
+
 const path = require("path");
 
 // This is your test secret API key.
@@ -94,4 +96,11 @@ module.exports = sendEmail;
 //   console.log("Payment successful:", paymentIntent);
 //   // You can use services like SendGrid, Mailgun, or SMTP to send the email.
 // };
-app.listen(PORT, () => console.log(`Running on port ${PORT}`));
+// app.listen(PORT, () => console.log(`Running on port ${PORT}`));
+
+const server = awsServerlessExpress.createServer(app);
+
+// Export the handler function for AWS Lambda
+exports.handler = (event, context) => {
+  awsServerlessExpress.proxy(server, event, context);
+};
