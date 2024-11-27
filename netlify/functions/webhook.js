@@ -28,13 +28,13 @@ const sendEmail = (session) => {
 
   // console.log("Mail options: ", mailOptions); // Check what you're sending
 
-  // Log the transporter options (without the password)
-  // console.log("Transporter configuration:", {
-  //   service: "gmail",
-  //   auth: {
-  //     user: "pixel.dsp.audio@gmail.com",
-  //     pass: process.env.EMAIL_PASSWORD, // Never log sensitive info like password
-  //   },
+  Log the transporter options (without the password)
+  console.log("Transporter configuration:", {
+    service: "gmail",
+    auth: {
+      user: "pixel.dsp.audio@gmail.com",
+      pass: process.env.EMAIL_PASSWORD, // Never log sensitive info like password
+    },
   // });
 
   // Send the email
