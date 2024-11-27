@@ -17,7 +17,7 @@ const sendEmail = (session) => {
   // Set up the email content
   const mailOptions = {
     from: "pixel.dsp.audio@gmail.com", // Sender's email
-    to: session.customer_email, // Recipient's email from Stripe session
+    to: session.customer_details.email, // Recipient's email from Stripe session
     subject: "Payment Confirmation and Download Link", // Subject of the email
     text: `Thank you for your payment! Your payment ID is ${
       session.id
@@ -26,16 +26,16 @@ const sendEmail = (session) => {
 
   console.log("Sending Email using transpoter :");
 
-  console.log("Mail options: ", mailOptions); // Check what you're sending
+  // console.log("Mail options: ", mailOptions); // Check what you're sending
 
   // Log the transporter options (without the password)
-  console.log("Transporter configuration:", {
-    service: "gmail",
-    auth: {
-      user: "pixel.dsp.audio@gmail.com",
-      pass: process.env.EMAIL_PASSWORD, // Never log sensitive info like password
-    },
-  });
+  // console.log("Transporter configuration:", {
+  //   service: "gmail",
+  //   auth: {
+  //     user: "pixel.dsp.audio@gmail.com",
+  //     pass: process.env.EMAIL_PASSWORD, // Never log sensitive info like password
+  //   },
+  // });
 
   // Send the email
   transporter.sendMail(mailOptions, (error, info) => {
@@ -61,10 +61,10 @@ exports.handler = async (event, context) => {
     const body = JSON.parse(event.body);
 
     // Log the parsed body to confirm its structure
-    console.log("Parsed body:", body);
+    // console.log("Parsed body:", body);
 
     // Log the session data
-    console.log("Webhook received:", body.data.object);
+    console.log("CustomerEmail:", body.data.object.customer_details.email);
 
     // // Parse the raw JSON body
     // const body = JSON.parse(event.body);
