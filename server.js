@@ -1,18 +1,19 @@
-// This is your test secret API key.
-
-require("dotenv").config(); // Load environment variables from .env file
-const PORT = process.env.PORT || 8080;
-
-const Stripe = require("stripe");
-
-const stripe = Stripe(process.env.STRIPE_SECRET_KEY); // Use the environment variable
-
-const express = require("express");
-const app = express();
-app.use(express.static("public"));
-
-const YOUR_DOMAIN = process.env.DOMAIN || `http://localhost:${PORT}`; // Set dynamically based on environment
-
-// app.listen(PORT, () => console.log(`Running on port ${PORT}`));
-
-module.exports = app;
+const sgMail = require("@sendgrid/mail");
+sgMail.setApiKey(
+  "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"
+);
+const msg = {
+  to: "christophershih2@gmail.com", // Change to your recipient
+  from: "pixel@pixel-dsp.com", // Change to your verified sender
+  subject: "Sending with SendGrid is Fun",
+  text: "and easy to do anywhere, even with Node.js",
+  html: "<strong>and easy to do anywhere, even with Node.js</strong>",
+};
+sgMail
+  .send(msg)
+  .then(() => {
+    console.log("Email sent");
+  })
+  .catch((error) => {
+    console.error(error);
+  });
