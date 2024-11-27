@@ -9,7 +9,7 @@ const sendEmail = (session) => {
 
   // javascript;
   const sgMail = require("@sendgrid/mail");
-  console.log(rocess.env.SENDGRID_API_KEY);
+  console.log(process.env.SENDGRID_API_KEY);
   sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
   const msg = {
