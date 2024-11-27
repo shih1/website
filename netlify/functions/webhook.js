@@ -47,9 +47,20 @@ exports.handler = async (event, context) => {
 
     console.log("Webhook received:", body);
 
+    // Check if the event is payment_intent.succeeded or checkout.session.completed
+    if (
+      body.type === "payment_intent.succeeded" ||
+      body.type === "checkout.session.completed"
+    ) {
+      const session = body.data.object;
+
+      // Send a confirmation email after payment success
+      sendEmail(session);
+    }
+
     return {
       statusCode: 200,
-      body: "Webhook received",
+      body: "Webhook received and email sent if payment successful",
     };
   } catch (error) {
     console.error("Error processing webhook:", error);
