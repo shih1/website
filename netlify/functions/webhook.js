@@ -12,7 +12,7 @@ const sendEmail = (session) => {
   sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
   const msg = {
-    to: session.customer_details.email, // Change to your recipient
+    to: "christophershih2@gmail.com", // Change to your recipient
     from: "pixel@pixel-dsp.com", // Change to your verified sender
     subject: "Sending with SendGrid is Fun",
     text: "and easy to do anywhere, even with Node.js",
@@ -25,7 +25,7 @@ const sendEmail = (session) => {
       console.log("Email sent");
     })
     .catch((error) => {
-      console.error("Error sending email:", error);
+      console.error(error);
     });
 };
 
