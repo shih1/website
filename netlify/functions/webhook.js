@@ -1,60 +1,65 @@
 // Import Nodemailer for sending emails
 const nodemailer = require("nodemailer");
 
-// // Create a transporter object using SMTP
-// const transporter = nodemailer.createTransport({
-//   service: "gmail", // You can use other email services like Mailgun or SendGrid
-//   auth: {
-//     user: "pixel.dsp.audio@gmail.com", // Your email address
-//     pass: process.env.EMAIL_PASSWORD, // Your email password (consider using environment variables for security)
-//   },
-// });
-
-// Send the email
-// transport.sendMail(mailOptions, (error, info) => {
-//   if (error) {
-//     return console.log('Error:', error);
-//   }
-//   console.log('Email sent: ' + info.response);
-
 // Function to send email
 const sendEmail = (session) => {
   console.log("creating options Email:");
 
-  // Create a transporter using SendGrid's SMTP settings
-
-  // Configure the transporter using SendGrid's SMTP settings
-  const transporter = nodemailer.createTransport({
-    host: "smtp.sendgrid.net", // SendGrid SMTP server
-    port: 587, // Port for TLS
-    secure: false, // Set to true for port 465 (SSL), otherwise false
-    auth: {
-      user: "apikey", // Use 'apikey' as the username
-      pass: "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", // API key
-    },
-  });
-
-  // Def
-
   console.log("CustomerEmail:", session.customer_details.email);
 
-  // Define email data
-  const mailOptions = {
-    from: "pixel@pixel-dsp.com", // Sender address
-    to: session.customer_details.email, // Recipient address
-    subject: "Test Email", // Subject line
-    text: "This is a test email sent using SendGrid and Nodemailer.", // Plain text body
+  javascript;
+  const sgMail = require("@sendgrid/mail");
+  sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+  const msg = {
+    to: session.customer_details.email, // Change to your recipient
+    from: "pixel@pixel-dsp.com", // Change to your verified sender
+    subject: "Sending with SendGrid is Fun",
+    text: "and easy to do anywhere, even with Node.js",
+    html: "<strong>and easy to do anywhere, even with Node.js</strong>",
   };
-  console.log("CustomerEmail:", session.customer_details.email);
+  sgMail
+    .send(msg)
+    .then(() => {
+      console.log("Email sent");
+    })
+    .catch((error) => {
+      console.error(error);
+    });
 
-  // Send the email
-  transporter.sendMail(mailOptions, function (error, info) {
-    if (error) {
-      console.log("Error:" + error);
-    } else {
-      console.log("Email sent: " + info.response);
-    }
-  });
+  // // Create a transporter using SendGrid's SMTP settings
+
+  // // Configure the transporter using SendGrid's SMTP settings
+  // const transporter = nodemailer.createTransport({
+  //   host: "smtp.sendgrid.net", // SendGrid SMTP server
+  //   port: 587, // Port for TLS
+  //   secure: false, // Set to true for port 465 (SSL), otherwise false
+  //   auth: {
+  //     user: "apikey", // Use 'apikey' as the username
+  //     pass: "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", // API key
+  //   },
+  // });
+
+  // // Def
+
+  // console.log("CustomerEmail:", session.customer_details.email);
+
+  // // Define email data
+  // const mailOptions = {
+  //   from: "pixel@pixel-dsp.com", // Sender address
+  //   to: session.customer_details.email, // Recipient address
+  //   subject: "Test Email", // Subject line
+  //   text: "This is a test email sent using SendGrid and Nodemailer.", // Plain text body
+  // };
+  // console.log("CustomerEmail:", session.customer_details.email);
+
+  // // Send the email
+  // transporter.sendMail(mailOptions, function (error, info) {
+  //   if (error) {
+  //     console.log("Error:" + error);
+  //   } else {
+  //     console.log("Email sent: " + info.response);
+  //   }
+  // });
 };
 
 // Serverless function to handle webhook
