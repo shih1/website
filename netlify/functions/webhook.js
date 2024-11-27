@@ -9,7 +9,7 @@ const sendEmail = (session) => {
 
   // javascript;
   const sgMail = require("@sendgrid/mail");
-  console.log(process.env.SEND_GRID_API_KEY);
+  // console.log(process.env.SEND_GRID_API_KEY);
   sgMail.setApiKey(process.env.SEND_GRID_API_KEY);
 
   const msg = {
@@ -19,6 +19,7 @@ const sendEmail = (session) => {
     text: "and easy to do anywhere, even with Node.js",
     html: "<strong>and easy to do anywhere, even with Node.js</strong>",
   };
+
   sgMail
     .send(msg)
     .then(() => {
