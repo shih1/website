@@ -7,6 +7,7 @@ const sendEmail = (session) => {
   console.log("creating options Email:");
 
   console.log("CustomerEmail:", session.customer_details.email);
+  console.log(process.version);
 
   sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
@@ -38,6 +39,8 @@ exports.handler = async (event, context) => {
       body: JSON.stringify({ error: "Only POST requests are allowed" }),
     };
   }
+
+  console.log(process.version);
 
   try {
     // Parse the raw JSON body
