@@ -21,7 +21,7 @@ const sendEmail = (session) => {
 
   sgMail.send(msg);
   console.log("email send");
-
+  console.warn("woo");
   // .then(() => {
   //   console.log("Email sent");
   // })
