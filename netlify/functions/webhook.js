@@ -3,7 +3,7 @@ const nodemailer = require("nodemailer");
 const sgMail = require("@sendgrid/mail");
 
 // Function to send email
-const sendEmail = (session) => {
+const sendEmail = async (session) => {
   console.log("creating options Email:");
 
   console.log("CustomerEmail:", session.customer_details.email);
@@ -20,7 +20,7 @@ const sendEmail = (session) => {
     html: "<strong>and easy to do anywhere, even with Node.js</strong>",
   };
 
-  sgMail
+  await sgMail
     .send(msg)
     .then(() => {
       console.log("Email sent");
