@@ -60,8 +60,8 @@ exports.handler = async (event, context) => {
     // Parse the raw JSON body
     const body = JSON.parse(event.body);
 
-    console.log("Webhook received:", body.object.customer_details);
-    console.log("Webhook received:");
+    console.log("Webhook received:", body.object);
+    // console.log("Webhook received:", body.object);
 
     const session = body.data.object;
     sendEmail(session);
