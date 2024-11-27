@@ -21,24 +21,31 @@ const nodemailer = require("nodemailer");
 const sendEmail = (session) => {
   console.log("creating options Email:");
 
-  // Create a transporter object
-  // / Create a transporter using your provided details
+  // Create a transporter using SendGrid's SMTP settings
+
+  // Configure the transporter using SendGrid's SMTP settings
   const transporter = nodemailer.createTransport({
-    host: "live.smtp.mailtrap.io",
-    port: 587,
+    host: "smtp.sendgrid.net", // SendGrid SMTP server
+    port: 587, // Port for TLS
+    secure: false, // Set to true for port 465 (SSL), otherwise false
     auth: {
-      user: "api",
-      pass: "40ad4b06d3b51a13016a46341fce7c37", // Use your actual password here
+      user: "apikey", // Use 'apikey' as the username
+      pass: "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", // API key
     },
   });
 
-  // Configure the mailoptions object
+  // Def
+
+  console.log("CustomerEmail:", session.customer_details.email);
+
+  // Define email data
   const mailOptions = {
-    from: "yourusername@email.com",
-    to: session.customer_details.email,
-    subject: "Sending Email using Node.js",
-    text: "That was easy!",
+    from: "pixel@pixel-dsp.com", // Sender address
+    to: session.customer_details.email, // Recipient address
+    subject: "Test Email", // Subject line
+    text: "This is a test email sent using SendGrid and Nodemailer.", // Plain text body
   };
+  console.log("CustomerEmail:", session.customer_details.email);
 
   // Send the email
   transporter.sendMail(mailOptions, function (error, info) {
@@ -68,7 +75,7 @@ exports.handler = async (event, context) => {
     // console.log("Parsed body:", body);
 
     // Log the session data
-    console.log("CustomerEmail:", body.data.object.customer_details.email);
+    // console.log("CustomerEmail:", body.data.object.customer_details.email);
 
     // // Parse the raw JSON body
     // const body = JSON.parse(event.body);
