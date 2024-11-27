@@ -21,10 +21,14 @@ const sendEmail = async (session) => {
   };
 
   try {
-    await sgMail.send(msg);
-    console.log("Email sent");
+    await sgMail.send(msg); // This waits for the email to be sent
+    await sleep(3000);
+
+    console.log("Email sent successfully!");
+    return { success: true }; // Return a success object or status if needed
   } catch (error) {
-    console.error(error);
+    console.error("Error sending email:", error);
+    return { success: false, error: error.message }; // Return error status and message
   }
 };
 
