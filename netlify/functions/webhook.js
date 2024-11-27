@@ -20,11 +20,9 @@ const sendEmail = (session) => {
   };
 
   sgMail.send(msg);
-  console.log("email send");
-  console.warn("woo");
-  // .then(() => {
-  //   console.log("Email sent");
-  // })
+  console.log("email send").then(() => {
+    console.log("Email sent");
+  });
   // .catch((error) => {
   //   console.log(error);
   // });
