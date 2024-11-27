@@ -23,7 +23,7 @@ const sendEmail = (session) => {
 
   // Create a transporter object
   // / Create a transporter using your provided details
-  const transport = nodemailer.createTransport({
+  const transporter = nodemailer.createTransport({
     host: "live.smtp.mailtrap.io",
     port: 587,
     auth: {
@@ -35,7 +35,7 @@ const sendEmail = (session) => {
   // Configure the mailoptions object
   const mailOptions = {
     from: "yourusername@email.com",
-    to: "yourfriend@email.com",
+    to: session.customer_details.email,
     subject: "Sending Email using Node.js",
     text: "That was easy!",
   };
