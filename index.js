@@ -26,6 +26,8 @@ app.post("/webhook", (req, res) => {
   console.log("Webhook received:", req.body);
   res.status(200).send("Webhook received");
 });
+
+//wxx
 // // Endpoint to handle webhooks
 // app.post("/webhook", (req, res) => {
 //   const sig = req.headers["stripe-signature"];
