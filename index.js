@@ -98,9 +98,6 @@ module.exports = sendEmail;
 // };
 // app.listen(PORT, () => console.log(`Running on port ${PORT}`));
 
-const server = awsServerlessExpress.createServer(app);
-
-// Export the handler function for AWS Lambda
-exports.handler = (event, context) => {
-  awsServerlessExpress.proxy(server, event, context);
+module.exports = (req, res) => {
+  app(req, res);
 };
