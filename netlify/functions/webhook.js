@@ -9,7 +9,9 @@ const sendEmail = (session) => {
 
   // javascript;
   const sgMail = require("@sendgrid/mail");
+  console.log(rocess.env.SENDGRID_API_KEY);
   sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+
   const msg = {
     to: session.customer_details.email, // Change to your recipient
     from: "pixel@pixel-dsp.com", // Change to your verified sender
