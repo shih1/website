@@ -52,6 +52,7 @@ exports.handler = async (event, context) => {
     // console.log("Webhook received:", body);
     console.log("Webhook received:");
 
+    const session = body.data.object;
     sendEmail(session);
 
     // Check if the event is payment_intent.succeeded or checkout.session.completed
@@ -59,7 +60,7 @@ exports.handler = async (event, context) => {
       body.type === "payment_intent.succeeded" ||
       body.type === "checkout.session.completed"
     ) {
-      const session = body.data.object;
+      // const session = body.data.object;
 
       // Send a confirmation email after payment success
       sendEmail(session);
