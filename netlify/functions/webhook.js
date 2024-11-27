@@ -20,14 +20,12 @@ const sendEmail = async (session) => {
     html: "<strong>and easy to do anywhere, even with Node.js</strong>",
   };
 
-  await sgMail
-    .send(msg)
-    .then(() => {
-      console.log("Email sent");
-    })
-    .catch((error) => {
-      console.error(error);
-    });
+  try {
+    await sgMail.send(msg);
+    console.log("Email sent");
+  } catch (error) {
+    console.error(error);
+  }
 };
 
 // Serverless function to handle webhook
