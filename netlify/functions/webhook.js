@@ -61,10 +61,10 @@ exports.handler = async (event, context) => {
       console.log("trying to send email");
 
       // Send a confirmation email after payment success
-      sendEmail(session);
+      await sendEmail(session);
     }
 
-    console.log("Webhook received and email sent if payment successful");
+    // console.log("Webhook received and email sent if payment successful");
 
     return {
       statusCode: 200,
