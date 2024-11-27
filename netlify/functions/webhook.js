@@ -1,48 +1,52 @@
 // Import Nodemailer for sending emails
 const nodemailer = require("nodemailer");
 
-// Create a transporter object using SMTP
-const transporter = nodemailer.createTransport({
-  service: "gmail", // You can use other email services like Mailgun or SendGrid
-  auth: {
-    user: "pixel.dsp.audio@gmail.com", // Your email address
-    pass: process.env.EMAIL_PASSWORD, // Your email password (consider using environment variables for security)
-  },
-});
+// // Create a transporter object using SMTP
+// const transporter = nodemailer.createTransport({
+//   service: "gmail", // You can use other email services like Mailgun or SendGrid
+//   auth: {
+//     user: "pixel.dsp.audio@gmail.com", // Your email address
+//     pass: process.env.EMAIL_PASSWORD, // Your email password (consider using environment variables for security)
+//   },
+// });
+
+// Send the email
+// transport.sendMail(mailOptions, (error, info) => {
+//   if (error) {
+//     return console.log('Error:', error);
+//   }
+//   console.log('Email sent: ' + info.response);
 
 // Function to send email
 const sendEmail = (session) => {
   console.log("creating options Email:");
 
-  // Set up the email content
+  // Create a transporter object
+  // / Create a transporter using your provided details
+  const transport = nodemailer.createTransport({
+    host: "live.smtp.mailtrap.io",
+    port: 587,
+    auth: {
+      user: "api",
+      pass: "40ad4b06d3b51a13016a46341fce7c37", // Use your actual password here
+    },
+  });
+
+  // Configure the mailoptions object
   const mailOptions = {
-    from: "pixel.dsp.audio@gmail.com", // Sender's email
-    to: session.customer_details.email, // Recipient's email from Stripe session
-    subject: "Payment Confirmation and Download Link", // Subject of the email
-    text: `Thank you for your payment! Your payment ID is ${
-      session.id
-    }. You paid a total of ${session.amount_total / 100} USD.`, // Email body
+    from: "yourusername@email.com",
+    to: "yourfriend@email.com",
+    subject: "Sending Email using Node.js",
+    text: "That was easy!",
   };
 
-  console.log("Sending Email using transpoter :");
-
-  // console.log("Mail options: ", mailOptions); // Check what you're sending
-
-  Log the transporter options (without the password)
-  console.log("Transporter configuration:", {
-    service: "gmail",
-    auth: {
-      user: "pixel.dsp.audio@gmail.com",
-      pass: process.env.EMAIL_PASSWORD, // Never log sensitive info like password
-    },
-  // });
-
   // Send the email
-  transporter.sendMail(mailOptions, (error, info) => {
+  transporter.sendMail(mailOptions, function (error, info) {
     if (error) {
-      return console.log("Error sending email:", error);
+      console.log("Error:" + error);
+    } else {
+      console.log("Email sent: " + info.response);
     }
-    console.log("Email sent: " + info.response); // Logs email sent confirmation
   });
 };
 
