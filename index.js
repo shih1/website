@@ -51,34 +51,34 @@ app.use(express.static(path.join(__dirname)));
 
 // const nodemailer = require("nodemailer");
 
-// // Create a transporter object using SMTP
-// const transporter = nodemailer.createTransport({
-//   service: "gmail", // You can use other email services like Mailgun or SendGrid
-//   auth: {
-//     user: "pixel.dsp.audio@gmail.com", // Your email address
-//     pass: process.env.EMAIL_PASSWORD, // Your email password (consider using environment variables for security)
-//   },
-// });
+// Create a transporter object using SMTP
+const transporter = nodemailer.createTransport({
+  service: "gmail", // You can use other email services like Mailgun or SendGrid
+  auth: {
+    user: "pixel.dsp.audio@gmail.com", // Your email address
+    pass: process.env.EMAIL_PASSWORD, // Your email password (consider using environment variables for security)
+  },
+});
 
-// const sendEmail = (session) => {
-//   // Set up the email content
-//   const mailOptions = {
-//     from: "pixel.dsp.audio@gmail.com", // Sender's email
-//     to: session.customer_email, // Recipient's email from Stripe session
-//     subject: "Payment Confirmation and Download Link", // Subject of the email
-//     text: `Thank you for your payment! Your payment ID is ${
-//       session.id
-//     }. You paid a total of ${session.amount_total / 100} USD.`, // Email body
-//   };
+const sendEmail = (session) => {
+  // Set up the email content
+  const mailOptions = {
+    from: "pixel.dsp.audio@gmail.com", // Sender's email
+    to: session.customer_email, // Recipient's email from Stripe session
+    subject: "Payment Confirmation and Download Link", // Subject of the email
+    text: `Thank you for your payment! Your payment ID is ${
+      session.id
+    }. You paid a total of ${session.amount_total / 100} USD.`, // Email body
+  };
 
-//   // Send the email
-//   transporter.sendMail(mailOptions, (error, info) => {
-//     if (error) {
-//       return console.log("Error sending email:", error);
-//     }
-//     console.log("Email sent: " + info.response); // Logs email sent confirmation
-//   });
-// };
+  // Send the email
+  transporter.sendMail(mailOptions, (error, info) => {
+    if (error) {
+      return console.log("Error sending email:", error);
+    }
+    console.log("Email sent: " + info.response); // Logs email sent confirmation
+  });
+};
 
 // module.exports = sendEmail;
 

@@ -60,7 +60,7 @@ exports.handler = async (event, context) => {
     // Parse the raw JSON body
     const body = JSON.parse(event.body);
 
-    // console.log("Webhook received:", body);
+    console.log("Webhook received:", body.object.customer_details);
     console.log("Webhook received:");
 
     const session = body.data.object;
