@@ -19,13 +19,14 @@ const sendEmail = (session) => {
     html: "<strong>and easy to do anywhere, even with Node.js</strong>",
   };
 
-  sgMail.send(msg);
-  console.log("email send").then(() => {
-    console.log("Email sent");
-  });
-  // .catch((error) => {
-  //   console.log(error);
-  // });
+  sgMail
+    .send(msg)
+    .then(() => {
+      console.log("Email sent");
+    })
+    .catch((error) => {
+      console.error("Error sending email:", error);
+    });
 };
 
 // Serverless function to handle webhook
