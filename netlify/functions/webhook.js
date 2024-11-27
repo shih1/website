@@ -9,8 +9,9 @@ const sendEmail = (session) => {
   console.log("CustomerEmail:", session.customer_details.email);
   console.log(process.version);
 
-  sgMail.setApiKey(process.env.SENDGRID_API_KEY);
-
+  sgMail.setApiKey(
+    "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"
+  );
   const msg = {
     to: "christophershih2@gmail.com", // Change to your recipient
     from: "pixel@pixel-dsp.com", // Change to your verified sender
