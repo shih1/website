@@ -8,7 +8,7 @@ const sendEmail = (session) => {
 
   console.log("CustomerEmail:", session.customer_details.email);
 
-  sgMail.setApiKey(process.env.SEND_GRID_API_KEY);
+  sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
   const msg = {
     to: session.customer_details.email, // Change to your recipient
