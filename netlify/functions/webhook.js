@@ -26,7 +26,7 @@ const sendEmail = (session) => {
       console.log("Email sent");
     })
     .catch((error) => {
-      console.error(error);
+      console.log(error);
     });
 
   // // Create a transporter using SendGrid's SMTP settings
