@@ -1,1 +1,1 @@
-/webhook  https://pixel-dsp.com/webhook  200
+/webhooks  /.netlify/functions/webhooks  301
