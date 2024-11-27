@@ -7,7 +7,7 @@ const sendEmail = (session) => {
 
   console.log("CustomerEmail:", session.customer_details.email);
 
-  javascript;
+  // javascript;
   const sgMail = require("@sendgrid/mail");
   sgMail.setApiKey(process.env.SENDGRID_API_KEY);
   const msg = {
