@@ -22,7 +22,7 @@ const sendEmail = async (session) => {
 
   try {
     await sgMail.send(msg); // This waits for the email to be sent
-    await sleep(3000);
+    sleep(3000);
 
     console.log("Email sent successfully!");
     return { success: true }; // Return a success object or status if needed
