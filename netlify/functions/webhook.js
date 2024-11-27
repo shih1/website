@@ -1,5 +1,6 @@
 // Import Nodemailer for sending emails
 const nodemailer = require("nodemailer");
+const sgMail = require("@sendgrid/mail");
 
 // Function to send email
 const sendEmail = (session) => {
@@ -8,7 +9,6 @@ const sendEmail = (session) => {
   console.log("CustomerEmail:", session.customer_details.email);
 
   // javascript;
-  const sgMail = require("@sendgrid/mail");
   // console.log(process.env.SEND_GRID_API_KEY);
   sgMail.setApiKey(process.env.SEND_GRID_API_KEY);
 
