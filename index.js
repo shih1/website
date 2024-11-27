@@ -4,7 +4,7 @@ const bodyParser = require("body-parser"); // Import body-parser
 const awsServerlessExpress = require("aws-serverless-express");
 
 const path = require("path");
-
+console.log("i shouldn't see this");
 // This is your test secret API key.
 require("dotenv").config(); // Load environment variables from .env file
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY); // Use environment variable for your secret key
