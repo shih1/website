@@ -12,35 +12,16 @@ const sendEmail = async (session) => {
   sgMail.setApiKey(
     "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"
   );
-  const msg = {
-    to: session.customer_details.email, // Recipient email
-    from: "pixel@pixel-dsp.com", // Sender email
-    subject: "Your pixel.clip Download Link",
-    text: `Thank you for legally purchasing Pixel.Clip! 
-  
-  To download the installer, click the link below:
-  [Download Pixel.Clip](https://example.com/download)
-  
-  Your license key is: "44e214d751b6a453e25ca2cf33a9c54b94cf5c4a29d8824a064feb14a696c1fc". However, the installer will automatically install your personal license key, so you should only need to use this key in edge cases.
-  
-  If you have any questions, feel free to reach out!
-  
-  Best regards,  
-  pixel.dsp`,
-    html: `<p>Thank you for legally purchasing Pixel.Clip!</p>
-  <p>To download the installer, click the link below:</p>
-  <p><a href="https://example.com/download">Download Pixel.Clip</a></p>
-  <p>Your license key is: <strong>"44e214d751b6a453e25ca2cf33a9c54b94cf5c4a29d8824a064feb14a696c1fc"</strong>. However, the installer will automatically install your personal license key, so you should only need to use this key in edge cases.</p>
-  <p>If you have any questions, feel free to reach out!</p>
-  <p>Best regards,<br>pixel.dsp</p>`,
-  };
-  console.log("before try");
 
   try {
     console.log("after try");
 
+    const msg = createEmailMessage(
+      session.customer_details.email, // Recipient email
+      "44e214d751b6a453e25ca2cf33a9c54b94cf5c4a29d8824a064feb14a696c1fc" // License key
+    );
+
     await sgMail.send(msg); // This waits for the email to be sent
-    sleep(3000);
 
     console.log("Email sent successfully!");
     return { success: true }; // Return a success object or status if needed
