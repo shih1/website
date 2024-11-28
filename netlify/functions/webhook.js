@@ -69,6 +69,8 @@ exports.handler = async (event, context) => {
     const body = JSON.parse(event.body);
     const session = body.data.object;
 
+    console.log("Session contents:", session);
+
     // Check if the event is payment_intent.succeeded or checkout.session.completed
     if (
       body.type === "payment_intent.succeeded" ||
