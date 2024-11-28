@@ -8,6 +8,7 @@ const sendEmail = async (session) => {
   console.log(process.version);
 
   sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+  console.log(process.env.SENDGRID_API_KEY);
 
   try {
     console.log("after try");
