@@ -1,6 +1,7 @@
 // Import Nodemailer for sending emails
 const nodemailer = require("nodemailer");
 const sgMail = require("@sendgrid/mail");
+const { createEmailMessage } = require("./message");
 
 // Function to send email
 const sendEmail = async (session) => {
@@ -9,16 +10,13 @@ const sendEmail = async (session) => {
   console.log("CustomerEmail:", session.customer_details.email);
   console.log(process.version);
 
-  sgMail.setApiKey(
-    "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"
-  );
+  sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
   try {
     console.log("after try");
 
     const msg = createEmailMessage(
-      session.customer_details.email, // Recipient email
-      "44e214d751b6a453e25ca2cf33a9c54b94cf5c4a29d8824a064feb14a696c1fc" // License key
+      session.customer_details.email // Recipient email
     );
 
     await sgMail.send(msg); // This waits for the email to be sent
