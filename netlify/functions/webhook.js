@@ -9,7 +9,6 @@ const sendEmail = async (session) => {
 
   sgMail.setApiKey(process.env.SENDGRID_API_KEY);
   console.log(process.env.SENDGRID_API_KEY);
-
   try {
     console.log("after try");
 
@@ -17,20 +16,23 @@ const sendEmail = async (session) => {
       to: session.customer_details.email, // Recipient email
       from: "pixel@pixel-dsp.com", // Sender email
       subject: "Your pixel.clip Download Link",
-      text: `Thank you for purchasing pixel.clip! Your purchase will be reinvested into future pixel products.
-    
-    Keep your license stored for future product discounts.  
-    
-    To download the installer, click the link below:
-    [Download pixel.clip](https://www.dropbox.com/scl/fi/vv73wl6ngs4s5k15ifl1b/pixel.clip_installer.pkg?rlkey=g7c8xco0crmk57zoiskzm0m9u&st=qzeugbud&dl=1)
-    
-    If you have any questions, feel free to reach out!
-    
-    License: 44e214d751b6a453e25ca2cf33a9c54b94cf5c4a29d8824a064feb14a696c1fc
-    
-    Best regards,  
-    pixel.dsp`,
+      text: `To ${session.customer_details.name},
+
+      Thank you for purchasing pixel.clip! Your purchase will be reinvested into future pixel products.
+          
+      Keep your license stored for future product discounts.  
+          
+      To download the installer, click the link below:
+      [Download pixel.clip](https://www.dropbox.com/scl/fi/vv73wl6ngs4s5k15ifl1b/pixel.clip_installer.pkg?rlkey=g7c8xco0crmk57zoiskzm0m9u&st=qzeugbud&dl=1)
+          
+      If you have any questions, feel free to reach out!
+          
+      License: 44e214d751b6a453e25ca2cf33a9c54b94cf5c4a29d8824a064feb14a696c1fc
+          
+      Best regards,  
+      pixel.dsp`,
       html: `
+      <p>To ${session.customer_details.name},</p>
       <p>Thank you for purchasing Pixel.Clip!</p>
       <p>Your purchase will be reinvested into future Pixel products.</p>
       <p>Keep your license stored for future product discounts.</p>
