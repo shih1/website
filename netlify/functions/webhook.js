@@ -22,7 +22,7 @@ const sendEmail = async (session) => {
       Keep your license stored for future product discounts.  
           
       To download the installer, click the link below:
-      [Download pixel.clip](https://www.dropbox.com/scl/fi/vv73wl6ngs4s5k15ifl1b/pixel.clip_installer.pkg?rlkey=g7c8xco0crmk57zoiskzm0m9u&st=5cz9r2dm&dl=1)
+      [Download pixel.clip](https://www.dropbox.com/scl/fi/8icwjr9x5trvzelnk0wy6/pixel.clip-installer.pkg?rlkey=34izk2gkyd47b69g3s9y793zw&st=d8wi7jki&dl=1)
           
       If you have any questions, feel free to reach out!
           
@@ -36,7 +36,7 @@ const sendEmail = async (session) => {
       <p>Your purchase will be reinvested into future Pixel products.</p>
       <p>Keep your license stored for future product discounts.</p>
       <p>To download the installer, click the link below:</p>
-      <p><a href="https://www.dropbox.com/scl/fi/vv73wl6ngs4s5k15ifl1b/pixel.clip_installer.pkg?rlkey=g7c8xco0crmk57zoiskzm0m9u&st=5cz9r2dm&dl=1" class="link" target="_blank">Download Pixel.Clip</a></p>
+      <p><a href="https://www.dropbox.com/scl/fi/8icwjr9x5trvzelnk0wy6/pixel.clip-installer.pkg?rlkey=34izk2gkyd47b69g3s9y793zw&st=d8wi7jki&dl=1" class="link" target="_blank">Download Pixel.Clip</a></p>
       <p>If you have any questions, feel free to reach out!</p>
       <p>Your license key is: <strong>"44e214d751b6a453e25ca2cf33a9c54b94cf5c4a29d8824a064feb14a696c1fc"</strong>. However, the installer will automatically install your personal license key, so you should only need to use this key in edge cases.</p>
       <p>Best regards,<br>pixel.dsp</p>
